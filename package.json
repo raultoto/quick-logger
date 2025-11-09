@@ -1,6 +1,6 @@
 {
   "name": "quick-logger-js",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "High-performance TypeScript logger inspired by NestJS",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -21,6 +21,7 @@
     "high-performance",
     "console"
   ],
+  "repository": "https://github.com/raultoto/quick-logger",
   "author": "",
   "license": "MIT",
   "devDependencies": {
