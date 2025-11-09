@@ -1,14 +1,48 @@
+/**
+ * High-performance color utilities with caching
+ * ANSI escape codes for terminal colors
+ */
+
 export type ColorTextFn = (text: string) => string;
 
+// Color cache for frequently used colored strings
+// Using Object.create(null) for faster lookup (no prototype chain)
+const colorCache = Object.create(null) as Record<string, string>;
+
 const isColorAllowed = () => true;
-const colorIfAllowed = (colorFn: ColorTextFn): ColorTextFn => 
-  (text: string) => isColorAllowed() ? colorFn(text) : text;
+
+/**
+ * Apply color with caching for repeated strings
+ * Cache hit avoids ANSI code concatenation
+ */
+function cachedColor(code: string, resetCode: string): ColorTextFn {
+  return (text: string) => {
+    if (!isColorAllowed()) return text;
+    
+    // OPTIMIZATION: Cache lookup for common strings
+    const cacheKey = code + text;
+    if (colorCache[cacheKey]) {
+      return colorCache[cacheKey];
+    }
+    
+    const colored = `\x1B[${code}m${text}\x1B[${resetCode}m`;
+    
+    // Cache only if string is short (avoid memory bloat)
+    if (text.length < 50) {
+      colorCache[cacheKey] = colored;
+    }
+    
+    return colored;
+  };
+}
 
 export const colors = {
-  bold: colorIfAllowed((text: string) => `\x1B[1m${text}\x1B[0m`),
-  green: colorIfAllowed((text: string) => `\x1B[32m${text}\x1B[39m`),
-  yellow: colorIfAllowed((text: string) => `\x1B[33m${text}\x1B[39m`),
-  red: colorIfAllowed((text: string) => `\x1B[31m${text}\x1B[39m`),
-  magenta: colorIfAllowed((text: string) => `\x1B[95m${text}\x1B[39m`),
-  cyan: colorIfAllowed((text: string) => `\x1B[96m${text}\x1B[39m`)
+  bold: cachedColor('1', '0'),
+  green: cachedColor('32', '39'),
+  yellow: cachedColor('33', '39'),
+  red: cachedColor('31', '39'),
+  magenta: cachedColor('95', '39'),
+  cyan: cachedColor('96', '39'),
+  white: cachedColor('37', '39'),
+  gray: cachedColor('90', '39')
 };

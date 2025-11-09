@@ -1,0 +1,44 @@
+# Source files (ya compilados en dist/)
+src/
+
+# Tests
+tests/
+*.test.ts
+*.test.js
+*.spec.ts
+*.spec.js
+
+# Benchmarks
+bench/
+
+# Configuration files
+tsconfig.json
+vitest.config.ts
+.npmrc
+
+# Development files
+node_modules/
+.git/
+.gitignore
+*.log
+
+# Documentation de desarrollo
+PINO_PERFORMANCE_ANALYSIS.md
+QUICKLOG_CURRENT_ANALYSIS.md
+pino-reverse/
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+.nyc_output/
+
