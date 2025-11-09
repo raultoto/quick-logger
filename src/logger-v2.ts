@@ -298,20 +298,20 @@ function buildColoredOutput(
   // OPTIMIZATION: Fast path - just message, no object (most common)
   if (!obj) {
     if (msg === undefined || msg === null) {
-      return `[QuickLog] ${PID}  - ${timestamp} ${coloredLevel}\n`;
+      return `${PID}  - ${timestamp} ${coloredLevel}\n`;
     }
     
     // OPTIMIZATION: Inline message formatting for no-args case
     if (args.length === 0 && typeof msg === 'string') {
-      return `[QuickLog] ${PID}  - ${timestamp} ${coloredLevel} ${msg}\n`;
+      return `${PID}  - ${timestamp} ${coloredLevel} ${msg}\n`;
     }
     
     const formattedMsg = formatMessage(msg, args);
-    return `[QuickLog] ${PID}  - ${timestamp} ${coloredLevel} ${formattedMsg}\n`;
+    return `${PID}  - ${timestamp} ${coloredLevel} ${formattedMsg}\n`;
   }
   
   // OPTIMIZATION: Build base output
-  let output = `[QuickLog] ${PID}  - ${timestamp} ${coloredLevel}`;
+  let output = `${PID}  - ${timestamp} ${coloredLevel}`;
   
   // Handle Error objects
   if (obj instanceof Error) {

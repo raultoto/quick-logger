@@ -280,3 +280,4 @@ describe('Colored vs JSON Mode Performance', () => {
 
 
 
+
